@@ -1,6 +1,6 @@
 import { beforeAll, expect, test } from 'bun:test';
 import { Window } from 'happy-dom';
-import { circleButton, fingerprint, key, verdict } from './circle-button';
+import { between, circleButton, earth, fingerprint, key, verdict } from './circle-button';
 
 beforeAll(() => { Object.assign(globalThis, { document: new Window().document }); });
 
@@ -31,4 +31,16 @@ test('white until it is answered, and one answer at a time', () => {
     expect(button.className).toBe('circle-button circle-button-no');
     verdict(button, null);
     expect(button.className).toBe('circle-button');
+});
+
+test('from one drawing to the other it is still one button', () => {
+    const from = earth(), to = fingerprint(), button = circleButton(from, 'connect', () => {});
+    between(button, from, to, 0.25);
+    expect([...button.children]).toEqual([from, to] as never);
+    expect([from.style.strokeOpacity, to.style.strokeOpacity]).toEqual(['0.750', '0.250']);
+    between(button, from, to, 1);
+    expect([...button.children]).toEqual([to] as never);
+    expect(to.style.strokeOpacity).toBe('');
+    between(button, from, to, 0);
+    expect([...button.children]).toEqual([from] as never);
 });

@@ -32,6 +32,27 @@ export function key(): SVGSVGElement {
     );
 }
 
+/** The protective earth, IEC 60417 no. 5019: laye.ground.institute's. Its strokes are
+ *  the laye scene's, in a circle 2.8 across, of which a drawing is given 44 of 96. */
+export function earth(): SVGSVGElement {
+    const svg = drawn(['path', { d: 'M0 -0.795 V-0.045 M-0.65 -0.05 H0.65 M-0.43 0.3 H0.43 M-0.21 0.65 H0.21' }]);
+    const box = 2.8 * 44 / 96;
+    svg.setAttribute('viewBox', `${-box / 2} ${-box / 2} ${box} ${box}`);
+    svg.setAttribute('class', 'circle-button-earth');
+    svg.setAttribute('stroke-linecap', 'butt');
+    svg.style.overflow = 'visible';
+    return svg;
+}
+
+/** From one drawing to another, `at` of the way from 0 to 1. The ring takes no part in it. */
+export function between(button: Element, from: SVGSVGElement, to: SVGSVGElement, at: number): void {
+    for (const [drawing, there] of [[from, 1 - at], [to, at]] as const) {
+        drawing.style.strokeOpacity = there < 1 ? there.toFixed(3) : '';
+        if (there <= 0) drawing.remove();
+        else if (drawing.parentNode !== button) button.append(drawing);
+    }
+}
+
 /** The button, wearing a drawing. `label` is what it is called to who cannot see it. */
 export function circleButton(drawing: SVGSVGElement, label: string, onPress: () => void): HTMLButtonElement {
     const button = document.createElement('button');
