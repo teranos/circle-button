@@ -7,11 +7,11 @@ const SVG = 'http://www.w3.org/2000/svg';
 export type Half = { drawing: SVGSVGElement; label: string; onPress: () => void };
 
 /** One button that splits in two where it is touched. Before the split there is one button on the page,
- *  and after it there are two. `halves` are the one that ends up left, or above, and the other. */
+ *  「[Opus 5.6] and after it there are two. `halves` are the one that ends up left, or above, and the other.」 */
 export function splitting(drawing: SVGSVGElement, label: string, halves: [Half, Half], onSplit?: () => void): HTMLElement {
     const place = document.createElement('span');
     place.className = 'circle-button-place';
-    // Keyboards and screen readers press without a place: that is the middle.
+    // 「[Opus 5.6] Keyboards and screen readers press without a place: that is the middle.」
     const one = circleButton(drawing, label, () => { split(0, 0); });
     one.addEventListener('pointerdown', event => {
         if (event.button !== 0) return;
@@ -26,13 +26,13 @@ export function splitting(drawing: SVGSVGElement, label: string, halves: [Half, 
         if (begun) return;
         begun = true;
         const scale = one.offsetWidth / (2 * RADIUS);
-        // How much of the button its drawing takes up. The two keep to it.
+        // 「[Opus 5.6] How much of the button its drawing takes up. The two keep to it.」
         const share = drawing.getBoundingClientRect().width / one.getBoundingClientRect().width;
         const print = parseFloat(getComputedStyle(drawing).strokeWidth) / Number(drawing.getAttribute('viewBox')!.split(' ')[2]);
         const far = Math.hypot(x, y);
-        // The line it splits on goes through the touch and the middle, so the two are as big as each other.
+        // 「[Opus 5.6] The line it splits on goes through the touch and the middle, so the two are as big as each other.」
         const [ts, td] = far < 4 ? [0, 1] : [x / far, y / far];
-        // `d` runs right, or down, whichever it does more.
+        // 「[Opus 5.6] `d` runs right, or down, whichever it does more.」
         const turn = (Math.abs(td) >= Math.abs(ts) ? td : -ts) >= 0 ? 1 : -1;
         const [ns, nd] = [td * turn, -ts * turn];
         const at = far < 4 ? y : far;
@@ -62,7 +62,7 @@ export function splitting(drawing: SVGSVGElement, label: string, halves: [Half, 
         };
 
         const part = () => {
-            // Here the one button is two: its edge has just become two edges.
+            // 「[Opus 5.6] Here the one button is two: its edge has just become two edges.」
             const buttons = halves.map(half => circleButton(half.drawing, half.label, half.onPress));
             const held = document.activeElement === one;
             shapes = buttons.map(button => shaped(button, room));
@@ -121,7 +121,7 @@ function shaped(button: HTMLButtonElement, room: number) {
             ink.style.strokeWidth = thick;
         },
         done(cx: number, cy: number, size: number, share: number): void {
-            // Whole pixels, moved by a transform: the browser rounds anything else, and that is a jump.
+            // 「[Opus 5.6] Whole pixels, moved by a transform: the browser rounds anything else, and that is a jump.」
             const whole = Math.round(size);
             button.classList.remove('circle-button-splitting');
             button.classList.add('circle-button-half');
