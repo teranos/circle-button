@@ -1,5 +1,5 @@
 /** The lines of a drawing, as lines that move. They are cut where the button splits, go with the side
- *  they are on, and become the lines of what that side wears. */
+ *  「[Opus 5.6] they are on, and become the lines of what that side wears.」 */
 import { HALF_RADIUS, RADIUS, type Body, type Point } from './body';
 
 type Dot = { from: Point; to: Point; s: number; d: number; vs: number; vd: number };
@@ -14,7 +14,7 @@ const SPRING_DRAG = 27;
 const measured = new Map<string, [number, number][][]>();
 
 /** A drawing's lines, one across and with the middle of the drawing at 0. Measuring them is slow, so it
- *  is done once, before the touch. */
+ *  「[Opus 5.6] is done once, before the touch.」 */
 export function measure(drawing: SVGSVGElement): [number, number][][] {
     const [x, y, width] = drawing.getAttribute('viewBox')!.split(' ').map(Number) as [number, number, number];
     const known = `${x} ${y} ${width} ${drawing.innerHTML}`;
@@ -99,7 +99,7 @@ function whole(pieces: Piece[], lines: Point[][]): Way[] {
                 i ? (own[i - 1]!.to + piece.from) / 2 : 0,
                 i < own.length - 1 ? (piece.to + own[i + 1]!.from) / 2 : 1)]);
         }
-        // Nothing of it is on this side: it grows out of the line nearest to where it goes.
+        // 「[Opus 5.6] Nothing of it is on this side: it grows out of the line nearest to where it goes.」
         const to = evenly(line, DOTS), middle = to[DOTS >> 1]!;
         const near = nearest(all, middle);
         return [[to.map(() => near), to]];
@@ -125,7 +125,7 @@ function other(pieces: Piece[], lines: Point[][], middle: Point): Way[] {
     const taken = new Set<number>();
     for (const { i, j } of pairs) if (!goes.has(i) && !taken.has(j)) { goes.set(i, j); taken.add(j); }
     for (const { i, j } of pairs) if (!goes.has(i)) goes.set(i, j);
-    // Two that are better off with each other's line change over.
+    // 「[Opus 5.6] Two that are better off with each other's line change over.」
     for (let again = true; again;) {
         again = false;
         for (let a = 0; a < have.length; a++) for (let b = a + 1; b < have.length; b++) {
@@ -160,7 +160,7 @@ export class Ink {
 
     private step(body: Body): void {
         const middles: [Point, Point] = [body.centre(0), body.centre(1)];
-        // A side takes its lines with it.
+        // 「[Opus 5.6] A side takes its lines with it.」
         const gone = middles.map((middle, i) => {
             const was = this.middles?.[i] ?? middle;
             return { s: middle.s - was.s, d: middle.d - was.d };
