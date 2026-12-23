@@ -162,3 +162,62 @@
 .circle-button:disabled {
     cursor: default;
 }
+
+/* Where the one button was, the two are. */
+.circle-button-place {
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+    width: var(--circle-button-size, 96px);
+    height: var(--circle-button-size, 96px);
+}
+
+.circle-button-place .circle-button {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.circle-button-splitting,
+.circle-button-half {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+}
+
+/* While it splits its outline is its shape: no box, and the ring is drawn along it. */
+.circle-button-splitting {
+    border-width: 0;
+    border-radius: 0;
+}
+
+.circle-button-splitting svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* The outer half of this is cut away with everything else outside the outline. */
+.circle-button-edge {
+    stroke: var(--circle-button-line, #666666);
+    stroke-width: calc(2 * var(--circle-button-weight, 1px));
+}
+
+.circle-button-splitting:hover .circle-button-edge {
+    stroke: var(--circle-button-reach, #1d7a4c);
+}
+
+.circle-button-ink {
+    stroke: currentColor;
+}
+
+.circle-button-half:active {
+    background: var(--circle-button-glass-committed, rgba(6, 7, 6, .58));
+}

@@ -12,7 +12,7 @@
 
     bun add github:teranos/circle-button
 
-    import { circleButton, fingerprint, verdict } from 'circle-button';
+    import { circleButton, connector, fingerprint, verdict } from 'circle-button';
 
 「[Opus 5.6] `src/circle-button.css` is the look. The page sets `data-mood` (`hover`, `committed`) on anything around the button.」
 
@@ -23,3 +23,13 @@
 "well, the fixed one would be just like a profile in tweak terms"
 
 「[Opus 5.6] `circle-button/tweaks` has every number of the button for teranos/tweak, the profiles `laye` and `QNTX`, and `wear`, which puts one on the page.」
+
+"It needs to separate on the touch point"
+"they have to be real and also be really coming from the one button"
+
+    import { splitting } from 'circle-button/split';
+
+    page.append(splitting(fingerprint(), 'Start', [
+        { drawing: connector(), label: 'Connector', onPress: connect },
+        { drawing: fingerprint(), label: 'Passkey', onPress: signIn },
+    ]));

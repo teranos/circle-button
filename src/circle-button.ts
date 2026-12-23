@@ -79,6 +79,11 @@ export function between(button: Element, from: SVGSVGElement, to: SVGSVGElement,
     }
 }
 
+/** The connector: the plug that goes in. */
+export function connector(): SVGSVGElement {
+    return drawn(['path', { d: 'M9 3V8M15 3V8M6 8H18M6 8V11A6 6 0 0 0 18 11V8M12 17V21' }]);
+}
+
 /** The button, wearing a drawing. `label` is what it is called to who cannot see it. */
 export function circleButton(drawing: SVGSVGElement, label: string, onPress: () => void): HTMLButtonElement {
     const button = document.createElement('button');
