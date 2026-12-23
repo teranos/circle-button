@@ -1,0 +1,20 @@
+{
+  "name": "circle-button",
+  "version": "0.1.0",
+  "description": "The round thing you press: white until it is answered, and then it is the answer",
+  "repository": "github:teranos/circle-button",
+  "type": "module",
+  "exports": {
+    ".": "./src/circle-button.ts",
+    "./circle-button.css": "./src/circle-button.css"
+  },
+  "files": ["src"],
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "happy-dom": "20.0.11",
+    "typescript": "5.7.2"
+  }
+}
