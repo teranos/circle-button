@@ -79,6 +79,11 @@ export function between(button: Element, from: SVGSVGElement, to: SVGSVGElement,
     }
 }
 
+/** The connector: the plug that goes in. */
+export function connector(): SVGSVGElement {
+    return drawn(['path', { d: 'M9 3V8M15 3V8M6 8H18M6 8V11A6 6 0 0 0 18 11V8M12 17V21' }]);
+}
+
 /** The button, wearing a drawing. `label` is what it is called to who cannot see it. */
 export function circleButton(drawing: SVGSVGElement, label: string, onPress: () => void): HTMLButtonElement {
     const button = document.createElement('button');
@@ -89,8 +94,8 @@ export function circleButton(drawing: SVGSVGElement, label: string, onPress: () 
     return button;
 }
 
-/** It is white until it is answered, and then it is the answer. */
-export function verdict(button: Element, said: 'yes' | 'no' | null): void {
-    button.classList.toggle('circle-button-yes', said === 'yes');
-    button.classList.toggle('circle-button-no', said === 'no');
+/** It is white until it is answered, and then it is the answer.
+ *  "the button should communicate back that it is pending that user action to complete (orange)" */
+export function verdict(button: Element, said: 'orange' | 'green' | 'red' | null): void {
+    for (const state of ['orange', 'green', 'red']) button.classList.toggle(`circle-button-${state}`, said === state);
 }
