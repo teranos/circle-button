@@ -14,7 +14,7 @@
 
     import { circleButton, connector, fingerprint, verdict } from 'circle-button';
 
-「[Opus 5.6] `src/circle-button.css` is the look. The page sets `data-mood` (`hover`, `committed`) on anything around the button.」
+「[Opus 5.6] `src/circle-button.css` is the look. The page sets `data-mood` (`hover`, `click`, `commit`) on anything around the button.」
 
 「[Opus 5.6] A page with no build of its own takes `dist/circle-button.js`, which `bun run build` writes: the look is in it, and `circleButton` is on the page.」
 
@@ -26,10 +26,22 @@
 
 "It needs to separate on the touch point"
 "they have to be real and also be really coming from the one button"
+"think Meiosis"
+"what is usefull is if it split in a way that you have two of them, one above the other, and that its still a smooth transition to that state."
+"another way is, horizontal, so they are next to each other"
+"the consumer of the button ultimately decides"
 
     import { splitting } from 'circle-button/split';
 
-    page.append(splitting(fingerprint(), 'Start', [
-        { drawing: connector(), label: 'Connector', onPress: connect },
-        { drawing: fingerprint(), label: 'Passkey', onPress: signIn },
-    ]));
+    page.append(splitting(earth(), 'connect', [
+        { drawing: connector(), label: 'Connector', onPress: button => { connect(); verdict(button, 'orange'); } },
+        { drawing: face(), label: 'Passkey', onPress: signIn },
+    ], { rest: 'above' })); // or 'beside'
+
+"the button should communicate back that it is pending that user action to complete (orange)"
+"the orange happens when you click on it"
+"and green when it knows its connected"
+
+「[Opus 5.6] `verdict` takes `orange`, `green`, `red`, or null for none of them, on any circle button and at any moment, also while it divides.」
+
+「[Opus 5.6] Once it divides the place has `--circle-button-half`, how large each of the two is, and `--circle-button-half-away`, how far from the middle it rests.」

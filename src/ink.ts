@@ -1,15 +1,11 @@
-/** The lines of a drawing, as lines that move. They are cut where the button splits, go with the side
+/** The lines of a drawing, as lines that move. They are cut where the button divides, go with the side
  *  「[Opus 5.6] they are on, and become the lines of what that side wears.」 */
-import { HALF_RADIUS, RADIUS, type Body, type Point } from './body';
+import { RADIUS, type Body, type Point } from './body';
 
 type Dot = { from: Point; to: Point; s: number; d: number; vs: number; vd: number };
 
 const DOTS = 28;
-const STEP = 1 / 480;
-/** How far into a side the line it splits on still carries the drawing along. */
-const CARRY = 16;
-const SPRING = 260;
-const SPRING_DRAG = 27;
+const STEP = 1 / 240;
 
 const measured = new Map<string, [number, number][][]>();
 
@@ -140,10 +136,13 @@ export type Wears = { lines: Point[][]; same: boolean };
 
 export class Ink {
     private readonly sides: [Dot[][], Dot[][]];
+    private readonly drag: number;
     private left = 0;
     private middles: [Point, Point] | null = null;
 
-    constructor(lines: Point[][], halves: [Wears, Wears]) {
+    /** `spring` is how hard the lines are pulled to where they go, `rest` how far from the middle that is. */
+    constructor(lines: Point[][], halves: [Wears, Wears], private readonly spring: number, private readonly rest: number) {
+        this.drag = 27 * Math.sqrt(spring / 260);
         const pieces: [Piece[], Piece[]] = [[], []];
         lines.forEach((line, of) => { cut(line, of).forEach((found, which) => pieces[which as 0 | 1].push(...found)); });
         this.sides = halves.map((half, which) => {
@@ -154,32 +153,35 @@ export class Ink {
     }
 
     advance(seconds: number, body: Body): void {
-        this.left += seconds;
-        while (this.left >= STEP) { this.step(body); this.left -= STEP; }
-    }
-
-    private step(body: Body): void {
         const middles: [Point, Point] = [body.centre(0), body.centre(1)];
         // 「[Opus 5.6] A side takes its lines with it.」
-        const gone = middles.map((middle, i) => {
-            const was = this.middles?.[i] ?? middle;
-            return { s: middle.s - was.s, d: middle.d - was.d };
+        middles.forEach((middle, which) => {
+            const was = this.middles?.[which] ?? middle, s = middle.s - was.s, d = middle.d - was.d;
+            for (const line of this.sides[which]!) for (const dot of line) { dot.s += s; dot.d += d; }
         });
         this.middles = middles;
-        this.sides.forEach((all, side) => {
-            const which = side as 0 | 1, middle = middles[which], along = gone[which]!;
+        this.left += seconds;
+        while (this.left >= STEP) { this.step(middles, body.apart); this.left -= STEP; }
+        // 「[Opus 5.6] Nothing of it is left lying across the opening.」
+        if (!body.parted) this.sides.forEach((all, which) => {
             for (const line of all) for (const dot of line) {
-                if (!body.parted) {
-                    const moved = body.moved(which, dot.from.s), carried = Math.exp(-Math.abs(dot.from.d) / CARRY);
-                    const s = dot.from.s + moved.s * carried, d = dot.from.d + moved.d * carried;
-                                        dot.s = s; dot.d = d;
-                } else {
-                    dot.vs += STEP * (SPRING * (middle.s + dot.to.s - dot.s) - SPRING_DRAG * dot.vs);
-                    dot.vd += STEP * (SPRING * (middle.d + dot.to.d - dot.d) - SPRING_DRAG * dot.vd);
-                    dot.s += dot.vs * STEP + along.s; dot.d += dot.vd * STEP + along.d;
-                }
+                const lip = body.lip(which as 0 | 1, dot.s);
+                if (which ? dot.d < lip : dot.d > lip) { dot.d = lip; dot.vd = 0; }
             }
         });
+    }
+
+    /** 「[Opus 5.6] A line is drawn to its pole as it comes apart, and becomes what that side wears on the way there.」 */
+    private step(middles: [Point, Point], apart: number): void {
+        const drawn = this.spring * apart, drag = this.drag;
+        for (let which = 0; which < 2; which++) {
+            const middle = middles[which]!;
+            for (const line of this.sides[which]!) for (const dot of line) {
+                dot.vs += STEP * (drawn * (middle.s + dot.to.s - dot.s) - drag * dot.vs);
+                dot.vd += STEP * (drawn * (middle.d + dot.to.d - dot.d) - drag * dot.vd);
+                dot.s += dot.vs * STEP; dot.d += dot.vd * STEP;
+            }
+        }
     }
 
     of(which: 0 | 1): Point[][] { return this.sides[which]; }
@@ -188,7 +190,7 @@ export class Ink {
     get there(): number {
         let now = 0, first = 0;
         this.sides.forEach((all, which) => {
-            const rest = (which ? 1 : -1) * (HALF_RADIUS + 4);
+            const rest = (which ? 1 : -1) * this.rest;
             for (const line of all) for (const dot of line) {
                 now += Math.hypot(dot.s - dot.to.s, dot.d - rest - dot.to.d);
                 first += Math.hypot(dot.from.s - dot.to.s, dot.from.d - rest - dot.to.d);

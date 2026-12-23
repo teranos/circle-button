@@ -26,10 +26,12 @@ test('it is one button with one drawing, and says what it is', () => {
 test('white until it is answered, and one answer at a time', () => {
     const button = circleButton(fingerprint(), 'Sign in', () => {});
     expect(button.className).toBe('circle-button');
-    verdict(button, 'yes');
-    expect(button.className).toBe('circle-button circle-button-yes');
-    verdict(button, 'no');
-    expect(button.className).toBe('circle-button circle-button-no');
+    verdict(button, 'green');
+    expect(button.className).toBe('circle-button circle-button-green');
+    verdict(button, 'orange');
+    expect(button.className).toBe('circle-button circle-button-orange');
+    verdict(button, 'red');
+    expect(button.className).toBe('circle-button circle-button-red');
     verdict(button, null);
     expect(button.className).toBe('circle-button');
 });
@@ -60,7 +62,7 @@ test('the QNTX profile is the colours the button has by itself', () => {
     const root = document.createElement('div');
     wear(root, profiles.QNTX!);
     const has = (name: string) => root.style.getPropertyValue(`--circle-button-${name}`);
-    expect(['ink', 'line', 'reach', 'yes', 'no', 'press'].map(has)).toEqual(
-        ['rgb(223 228 232)', 'rgb(102 102 102)', 'rgb(29 122 76)', 'rgb(181 189 104)', 'rgb(201 88 79)', 'rgb(170 180 255)']);
+    expect(['ink', 'line', 'hover', 'green', 'red', 'click', 'orange'].map(has)).toEqual(
+        ['rgb(223 228 232)', 'rgb(102 102 102)', 'rgb(29 122 76)', 'rgb(181 189 104)', 'rgb(201 88 79)', 'rgb(170 180 255)', 'rgb(224 138 60)']);
     expect(has('glass')).toBe('rgb(255 255 255 / 0.05)');
 });
