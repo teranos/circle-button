@@ -19,3 +19,7 @@
 「[Opus 5.6] A page with no build of its own takes `dist/circle-button.js`, which `bun run build` writes: the look is in it, and `circleButton` is on the page.」
 
 「[Opus 5.6] `circle-button-lit` is the ring laye.ground.institute wears, and `between` goes from one drawing to another inside it.」
+
+"well, the fixed one would be just like a profile in tweak terms"
+
+「[Opus 5.6] `circle-button/tweaks` has every number of the button for teranos/tweak, the profiles `laye` and `QNTX`, and `wear`, which puts one on the page.」

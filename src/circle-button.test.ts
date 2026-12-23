@@ -1,6 +1,7 @@
 import { beforeAll, expect, test } from 'bun:test';
 import { Window } from 'happy-dom';
-import { between, circleButton, earth, fingerprint, key, verdict } from './circle-button';
+import { between, circleButton, earth, face, fingerprint, key, verdict } from './circle-button';
+import { profiles, tweaks, wear } from './tweaks';
 
 beforeAll(() => { Object.assign(globalThis, { document: new Window().document }); });
 
@@ -15,7 +16,7 @@ test('one press is one press', () => {
 });
 
 test('it is one button with one drawing, and says what it is', () => {
-    for (const drawing of [fingerprint(), key()]) {
+    for (const drawing of [fingerprint(), face(), key()]) {
         const button = circleButton(drawing, 'Sign in', () => {});
         expect(button.children.length).toBe(1);
         expect(button.getAttribute('aria-label')).toBe('Sign in');
@@ -43,4 +44,23 @@ test('from one drawing to the other it is still one button', () => {
     expect(to.style.strokeOpacity).toBe('');
     between(button, from, to, 0);
     expect([...button.children]).toEqual([from] as never);
+});
+
+test('each profile has every tweak, inside its range, and nothing else', () => {
+    for (const look of Object.values(profiles)) {
+        expect(Object.keys(look).sort()).toEqual(tweaks.map((t) => t.key).sort());
+        for (const t of tweaks) if ('min' in t) {
+            expect(look[t.key]).toBeGreaterThanOrEqual(t.min);
+            expect(look[t.key]).toBeLessThanOrEqual(t.max);
+        }
+    }
+});
+
+test('the QNTX profile is the colours the button has by itself', () => {
+    const root = document.createElement('div');
+    wear(root, profiles.QNTX!);
+    const has = (name: string) => root.style.getPropertyValue(`--circle-button-${name}`);
+    expect(['ink', 'line', 'reach', 'yes', 'no', 'press'].map(has)).toEqual(
+        ['rgb(223 228 232)', 'rgb(102 102 102)', 'rgb(29 122 76)', 'rgb(181 189 104)', 'rgb(201 88 79)', 'rgb(170 180 255)']);
+    expect(has('glass')).toBe('rgb(255 255 255 / 0.05)');
 });
