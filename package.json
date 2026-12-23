@@ -6,10 +6,12 @@
   "type": "module",
   "exports": {
     ".": "./src/circle-button.ts",
-    "./circle-button.css": "./src/circle-button.css"
+    "./circle-button.css": "./src/circle-button.css",
+    "./tweaks": "./src/tweaks.ts"
   },
   "files": ["src"],
   "scripts": {
+    "build": "bun build page-global.ts --target=browser --format=iife --outfile=dist/circle-button.js",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
   },

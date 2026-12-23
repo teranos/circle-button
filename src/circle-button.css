@@ -18,22 +18,116 @@
     */
     color: var(--circle-button-ink, #dfe4e8);
     overflow: hidden;
-    border: 1px solid var(--circle-button-line, #666666);
+    border: var(--circle-button-weight, 1px) solid var(--circle-button-line, #666666);
     /* Glass to begin with, and it deepens as the page does. */
-    background: rgba(255, 255, 255, .05);
-    backdrop-filter: blur(7px);
-    -webkit-backdrop-filter: blur(7px);
+    background: var(--circle-button-glass, rgba(255, 255, 255, .05));
+    backdrop-filter: blur(var(--circle-button-blur, 7px));
+    -webkit-backdrop-filter: blur(var(--circle-button-blur, 7px));
     transition: border-color 200ms ease, color 240ms ease, background-color 260ms ease;
+}
+
+.circle-button > svg {
+    width: calc(var(--circle-button-size, 96px) * var(--circle-button-drawing, 44) / 96);
+    height: calc(var(--circle-button-size, 96px) * var(--circle-button-drawing, 44) / 96);
+    stroke-width: var(--circle-button-print, 1.6);
+}
+
+.circle-button > .circle-button-earth {
+    stroke-width: var(--circle-button-stroke, 0.14);
+}
+
+/*
+"the things added onto it that were needed for laye.ground.institute"
+"It should be one ring with the same weight and light, where only the drawing inside changes."
+*/
+.circle-button-lit {
+    border-width: 0;
+    overflow: visible;
+    transition: border-color 200ms ease, color 240ms ease, background-color 260ms ease, transform 160ms ease;
+}
+
+/* The ring is as heavy as the earth's strokes, which are measured in a circle 2.8 across.
+   A shadow, because a border is cut down to whole pixels. */
+.circle-button-lit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 calc(var(--circle-button-size, 96px) * var(--circle-button-stroke, 0.14) / 2.8) currentColor;
+}
+
+.circle-button-lit > svg {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.circle-button-lit::before,
+.circle-button-lit > svg {
+    opacity: var(--circle-button-light, 0.92);
+    filter: drop-shadow(0 0 var(--circle-button-spread, 5px) rgb(var(--circle-button-halo, 150 160 255) / var(--circle-button-glow, 0.77)));
+    transition: opacity 220ms ease, filter 320ms ease;
+}
+
+/* "the reached for is wanted in laye" */
+.circle-button-lit:hover,
+.circle-button-lit:focus-visible {
+    --circle-button-halo: var(--circle-button-halo-reach, 29 122 76);
+}
+
+.circle-button-lit:hover::before,
+.circle-button-lit:focus-visible::before {
+    color: var(--circle-button-reach, #1d7a4c);
+}
+
+.circle-button-lit:hover::before,
+.circle-button-lit:hover > svg,
+.circle-button-lit:focus-visible::before,
+.circle-button-lit:focus-visible > svg {
+    opacity: 1;
+    filter: drop-shadow(0 0 var(--circle-button-spread-reach, 10px) rgb(var(--circle-button-halo) / var(--circle-button-glow-reach, 0.8)));
+}
+
+.circle-button-lit:focus-visible {
+    outline: 1px solid rgb(226 232 255 / 0.5);
+    outline-offset: 6px;
+}
+
+/* "you would think the color of the button should change a bit depending on what state we are in." */
+[data-mood="press"] .circle-button-lit,
+.circle-button-lit:active {
+    color: var(--circle-button-press, #aab4ff);
+}
+
+[data-mood="press"] .circle-button-lit::before,
+[data-mood="press"] .circle-button-lit > svg,
+.circle-button-lit:active::before,
+.circle-button-lit:active > svg {
+    opacity: 1;
+    filter: drop-shadow(0 0 var(--circle-button-spread-press, 16px) rgb(var(--circle-button-halo, 150 160 255) / var(--circle-button-glow-press, 1)));
+}
+
+.circle-button-lit:active {
+    transform: scale(var(--circle-button-sink, 0.97));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .circle-button-lit,
+    .circle-button-lit::before,
+    .circle-button-lit > svg {
+        transition: none;
+    }
 }
 
 /* The page wears how far the person has come, and the button answers it:
    reaching for another way in deepens this one too. */
 [data-mood="hover"] .circle-button {
-    background: rgba(10, 11, 10, .34);
+    background: var(--circle-button-glass-reach, rgba(10, 11, 10, .34));
 }
 
 [data-mood="committed"] .circle-button {
-    background: rgba(6, 7, 6, .58);
+    background: var(--circle-button-glass-committed, rgba(6, 7, 6, .58));
 }
 
 .circle-button:hover {
@@ -43,15 +137,26 @@
 /* It arrives at a colour when it is answered, and only then.
    These come after the moods above: an answer outranks a state. */
 .circle-button.circle-button-yes {
+    --circle-button-halo: var(--circle-button-halo-yes, 181 189 104);
     color: var(--circle-button-yes, #b5bd68);
     border-color: var(--circle-button-reach, #1d7a4c);
-    background: rgba(29, 122, 76, .34);
+    background: var(--circle-button-glass-yes, rgba(29, 122, 76, .34));
+}
+
+/* "same for yes" */
+.circle-button-lit.circle-button-yes::before {
+    color: var(--circle-button-reach, #1d7a4c);
 }
 
 .circle-button.circle-button-no {
+    --circle-button-halo: var(--circle-button-halo-no, 201 88 79);
     color: var(--circle-button-no, #c9584f);
     border-color: var(--circle-button-no, #c9584f);
-    background: rgba(201, 88, 79, .30);
+    background: var(--circle-button-glass-no, rgba(201, 88, 79, .30));
+}
+
+.circle-button-lit.circle-button-no::before {
+    color: var(--circle-button-no, #c9584f);
 }
 
 .circle-button:disabled {
