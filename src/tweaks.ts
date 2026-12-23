@@ -53,7 +53,16 @@ const QNTX: Look = {
 };
 
 export const profiles: Record<string, Look> = {
-    laye: { ...QNTX, lit: true, size: 113, inkHue: 227.6, inkMuch: 100, inkLight: 94.3, glassLight: 4.1, glass: 0.34 },
+    // "I locked laye states."
+    laye: {
+        ...QNTX, lit: true, size: 113, drawing: 41.5, print: 1.75, stroke: 0.105, blur: 10, fades: 0.4,
+        inkHue: 227.6, inkMuch: 100, inkLight: 94.3, glassLight: 4.1, glass: 0.34, haloHue: 226.2,
+        reachHue: 126.5, reachMuch: 29.7, reachLight: 45.9, glassReach: 0.1, glowReach: 0.32, spreadReach: 14.5,
+        pressHue: 148.4, pressLight: 56.8, glowPress: 0.5, spreadPress: 11.5, sink: 0.94,
+        glassCommitted: 0.59,
+        yesHue: 116.8, yesMuch: 50, yesLight: 52.7, glassYes: 0.24,
+        noHue: 357.6, noMuch: 78.4, noLight: 39.2, glassNo: 0.38,
+    },
     QNTX,
 };
 
