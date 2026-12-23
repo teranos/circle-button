@@ -33,7 +33,7 @@ export function key(): SVGSVGElement {
 }
 
 /** The protective earth, IEC 60417 no. 5019: laye.ground.institute's. Its strokes are
- *  the laye scene's, in a circle 2.8 across, of which a drawing is given 44 of 96. */
+ *  「[Opus 5.6] the laye scene's, in a circle 2.8 across, of which a drawing is given 44 of 96.」 */
 export function earth(): SVGSVGElement {
     const svg = drawn(['path', { d: 'M0 -0.795 V-0.045 M-0.65 -0.05 H0.65 M-0.43 0.3 H0.43 M-0.21 0.65 H0.21' }]);
     const box = 2.8 * 44 / 96;
