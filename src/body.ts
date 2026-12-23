@@ -1,6 +1,6 @@
 /** The body of the button: a skin around an area. It is one body while anything holds the two sides
- *  together, and two when nothing does. Lengths are in button radii of 48; `s` runs along the line it
- *  splits on, `d` across it. */
+ *  「[Opus 5.6] together, and two when nothing does. Lengths are in button radii of 48; `s` runs along the line it」
+ *  「[Opus 5.6] splits on, `d` across it.」 */
 export type Point = { s: number; d: number };
 type Node = Point & { vs: number; vd: number; fs: number; fd: number };
 
@@ -71,11 +71,11 @@ export class Body {
                 const j = (i + 1) % count;
                 const a = nodes[i]!, b = nodes[j]!;
                 const ds = b.s - a.s, dd = b.d - a.d, length = Math.hypot(ds, dd) || 1e-6;
-                // Outward is to the one hand on one side and to the other on the other.
+                // 「[Opus 5.6] Outward is to the one hand on one side and to the other on the other.」
                 const ps = (pressure * dd * -sign) / 2, pd = (pressure * -ds * -sign) / 2;
                 a.fs -= ps; a.fd -= pd; b.fs -= ps; b.fd -= pd;
                 const inside = i < LINE - 1 && this.holds(i) && this.holds(j);
-                // Skin pulls the same however long it is; the small rest keeps the nodes evenly spread.
+                // 「[Opus 5.6] Skin pulls the same however long it is; the small rest keeps the nodes evenly spread.」
                 const pull = (inside ? 0 : TENSION / SPACING) + 2500 * (length - SPACING);
                 a.fs += (pull * ds) / length; a.fd += (pull * dd) / length;
                 b.fs -= (pull * ds) / length; b.fd -= (pull * dd) / length;
@@ -125,7 +125,7 @@ export class Body {
         const [first, second] = this.sides;
         if (this.parted) return [first, second];
         const outside = (nodes: Node[]) => nodes.slice(LINE);
-        // Around the outside of the first from the far end to the near one, and back along the second.
+        // 「[Opus 5.6] Around the outside of the first from the far end to the near one, and back along the second.」
         const near = this.from === 0, far = this.to === LINE - 1;
         const torn = this.from <= this.to;
         const lip = (nodes: Node[], from: number, to: number) => nodes.slice(from, to + 1);
