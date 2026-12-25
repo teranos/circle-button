@@ -96,6 +96,6 @@ export function circleButton(drawing: SVGSVGElement, label: string, onPress: () 
 
 /** It is white until it is answered, and then it is the answer.
  *  "the button should communicate back that it is pending that user action to complete (orange)" */
-export function verdict(button: Element, said: 'orange' | 'green' | 'red' | null): void {
-    for (const state of ['orange', 'green', 'red']) button.classList.toggle(`circle-button-${state}`, said === state);
+export function verdict(button: Element, said: 'orange' | 'green' | 'red' | 'purple' | 'reddish-purple' | null): void {
+    for (const state of ['orange', 'green', 'red', 'purple', 'reddish-purple']) button.classList.toggle(`circle-button-${state}`, said === state);
 }

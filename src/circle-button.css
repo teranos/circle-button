@@ -175,6 +175,30 @@
     color: var(--circle-button-orange, #e08a3c);
 }
 
+/* "more purplish": expired */
+.circle-button.circle-button-purple {
+    --circle-button-halo: var(--circle-button-halo-purple, 158 116 220);
+    color: var(--circle-button-purple, #9e74dc);
+    border-color: var(--circle-button-purple, #9e74dc);
+    background: var(--circle-button-glass-purple, rgba(158, 116, 220, .24));
+}
+
+.circle-button-lit.circle-button-purple::before {
+    color: var(--circle-button-purple, #9e74dc);
+}
+
+/* "more reddish purple": already claimed */
+.circle-button.circle-button-reddish-purple {
+    --circle-button-halo: var(--circle-button-halo-reddish-purple, 193 78 181);
+    color: var(--circle-button-reddish-purple, #c14eb5);
+    border-color: var(--circle-button-reddish-purple, #c14eb5);
+    background: var(--circle-button-glass-reddish-purple, rgba(193, 78, 181, .24));
+}
+
+.circle-button-lit.circle-button-reddish-purple::before {
+    color: var(--circle-button-reddish-purple, #c14eb5);
+}
+
 .circle-button:disabled {
     cursor: default;
 }
@@ -238,6 +262,8 @@
 [data-mood="hover"] .circle-button-glass { background: var(--circle-button-glass-hover, rgba(10, 11, 10, .34)); }
 [data-mood="commit"] .circle-button-glass { background: var(--circle-button-glass-commit, rgba(6, 7, 6, .58)); }
 .circle-button-orange > .circle-button-glass { background: var(--circle-button-glass-orange, rgba(224, 138, 60, .24)); }
+.circle-button-purple > .circle-button-glass { background: var(--circle-button-glass-purple, rgba(158, 116, 220, .24)); }
+.circle-button-reddish-purple > .circle-button-glass { background: var(--circle-button-glass-reddish-purple, rgba(193, 78, 181, .24)); }
 .circle-button-green > .circle-button-glass { background: var(--circle-button-glass-green, rgba(29, 122, 76, .34)); }
 .circle-button-red > .circle-button-glass { background: var(--circle-button-glass-red, rgba(201, 88, 79, .30)); }
 
@@ -265,6 +291,8 @@
 .circle-button-green .circle-button-edge { stroke: var(--circle-button-hover, #1d7a4c); }
 
 .circle-button.circle-button-orange .circle-button-edge { stroke: var(--circle-button-orange, #e08a3c); }
+.circle-button.circle-button-purple .circle-button-edge { stroke: var(--circle-button-purple, #9e74dc); }
+.circle-button.circle-button-reddish-purple .circle-button-edge { stroke: var(--circle-button-reddish-purple, #c14eb5); }
 .circle-button.circle-button-red .circle-button-edge { stroke: var(--circle-button-red, #c9584f); }
 
 .circle-button-edge {

@@ -32,6 +32,10 @@ test('white until it is answered, and one answer at a time', () => {
     expect(button.className).toBe('circle-button circle-button-orange');
     verdict(button, 'red');
     expect(button.className).toBe('circle-button circle-button-red');
+    verdict(button, 'purple');
+    expect(button.className).toBe('circle-button circle-button-purple');
+    verdict(button, 'reddish-purple');
+    expect(button.className).toBe('circle-button circle-button-reddish-purple');
     verdict(button, null);
     expect(button.className).toBe('circle-button');
 });
@@ -62,7 +66,7 @@ test('the QNTX profile is the colours the button has by itself', () => {
     const root = document.createElement('div');
     wear(root, profiles.QNTX!);
     const has = (name: string) => root.style.getPropertyValue(`--circle-button-${name}`);
-    expect(['ink', 'line', 'hover', 'green', 'red', 'click', 'orange'].map(has)).toEqual(
-        ['rgb(223 228 232)', 'rgb(102 102 102)', 'rgb(29 122 76)', 'rgb(181 189 104)', 'rgb(201 88 79)', 'rgb(170 180 255)', 'rgb(224 138 60)']);
+    expect(['ink', 'line', 'hover', 'green', 'red', 'click', 'orange', 'purple', 'reddish-purple'].map(has)).toEqual(
+        ['rgb(223 228 232)', 'rgb(102 102 102)', 'rgb(29 122 76)', 'rgb(181 189 104)', 'rgb(201 88 79)', 'rgb(170 180 255)', 'rgb(224 138 60)', 'rgb(158 116 220)', 'rgb(193 78 181)']);
     expect(has('glass')).toBe('rgb(255 255 255 / 0.05)');
 });

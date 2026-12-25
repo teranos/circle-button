@@ -45,6 +45,10 @@ export const tweaks = [
     row('dividing', 'lines', 'drawing becomes the two', 40, 800, 5),
     ...colour('orange', 'orange', 'button'),
     row('orange', 'glassOrange', 'glass', 0, 1, 0.01),
+    ...colour('purple', 'purple', 'button'),
+    row('purple', 'glassPurple', 'glass', 0, 1, 0.01),
+    ...colour('reddish-purple', 'reddishPurple', 'button'),
+    row('reddish-purple', 'glassReddishPurple', 'glass', 0, 1, 0.01),
     ...colour('green', 'green', 'drawing'),
     row('green', 'glassGreen', 'glass', 0, 1, 0.01),
     ...colour('red', 'red', 'button'),
@@ -60,6 +64,9 @@ const QNTX: Look = {
     glassCommit: 0.58,
     ...MOTION,
     orangeHue: 28.5, orangeMuch: 72.6, orangeLight: 55.7, glassOrange: 0.24,
+    // 「[Opus 5.6] Where the two purples start. Nobody has locked them.」
+    purpleHue: 264, purpleMuch: 60, purpleLight: 66, glassPurple: 0.24,
+    reddishPurpleHue: 306, reddishPurpleMuch: 48, reddishPurpleLight: 53, glassReddishPurple: 0.24,
     greenHue: 65.6, greenMuch: 39.2, greenLight: 57.5, glassGreen: 0.34,
     redHue: 4.4, redMuch: 53, redLight: 54.9, glassRed: 0.3,
 };
@@ -90,7 +97,7 @@ function rgb(hue: number, much: number, light: number): string {
 /** 「[Opus 5.6] Puts a look on `root`: every circle button in it wears it. Whether its ring is lit is the button's own class.」 */
 export function wear(root: HTMLElement, look: Look): void {
     const n = (key: string) => Number(look[key]), of = (key: string) => rgb(n(`${key}Hue`), n(`${key}Much`), n(`${key}Light`));
-    const hover = of('hover'), orange = of('orange'), green = of('green'), red = of('red');
+    const hover = of('hover'), orange = of('orange'), green = of('green'), red = of('red'), purple = of('purple'), reddishPurple = of('reddishPurple');
     const say: Record<string, string | number> = {
         size: `${n('size')}px`, drawing: n('drawing'), print: n('print'), stroke: n('stroke'), weight: `${n('weight')}px`, blur: `${n('blur')}px`,
         ink: `rgb(${of('ink')})`, line: `rgb(${of('line')})`, light: n('light'), halo: of('halo'), glow: n('glow'), spread: `${n('spread')}px`,
@@ -100,6 +107,8 @@ export function wear(root: HTMLElement, look: Look): void {
         'glass-commit': `rgb(6 7 6 / ${n('glassCommit')})`,
         ...Object.fromEntries(Object.keys(MOTION).map(key => [`divide-${key}`, n(key)])),
         orange: `rgb(${orange})`, 'halo-orange': orange, 'glass-orange': `rgb(${orange} / ${n('glassOrange')})`,
+        purple: `rgb(${purple})`, 'halo-purple': purple, 'glass-purple': `rgb(${purple} / ${n('glassPurple')})`,
+        'reddish-purple': `rgb(${reddishPurple})`, 'halo-reddish-purple': reddishPurple, 'glass-reddish-purple': `rgb(${reddishPurple} / ${n('glassReddishPurple')})`,
         green: `rgb(${green})`, 'halo-green': green, 'glass-green': `rgb(${hover} / ${n('glassGreen')})`,
         red: `rgb(${red})`, 'halo-red': red, 'glass-red': `rgb(${red} / ${n('glassRed')})`,
     };
