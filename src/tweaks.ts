@@ -7,9 +7,13 @@ import { MOTION } from './body';
 export type Look = Record<string, number | boolean>;
 
 const row = (group: string, key: string, label: string, min: number, max: number, step: number) => ({ group, key, label, min, max, step });
-const colour = (group: string, key: string, of: string) => [
-    row(group, `${key}Hue`, `${of} hue`, 0, 360, 0.1), row(group, `${key}Much`, `${of} colour`, 0, 100, 0.1), row(group, `${key}Light`, `${of} light`, 0, 100, 0.1),
+const colour = (group: string, key: string, of: string, [from, to]: readonly [number, number] = [0, 360]) => [
+    row(group, `${key}Hue`, `${of} hue`, from, to, 0.1), row(group, `${key}Much`, `${of} colour`, 0, 100, 0.1), row(group, `${key}Light`, `${of} light`, 0, 100, 0.1),
 ];
+
+// "I should not be able to move it to purple. Orange should be an orange band."
+// 「[Opus 5.6] Where each colour with a name begins and ends. Red lies across the end of the circle, so it runs on past 360.」
+const BAND = { orange: [18, 42], purple: [250, 285], reddishPurple: [290, 325], green: [62, 165], red: [345, 375] } as const;
 
 export const tweaks = [
     { group: 'the button', key: 'lit', label: 'ring', on: 'lit', off: 'plain' },
@@ -43,11 +47,15 @@ export const tweaks = [
     row('dividing', 'turn', 'turns into place', 20, 600, 5),
     row('dividing', 'gap', 'gap between the two', 0, 60, 1),
     row('dividing', 'lines', 'drawing becomes the two', 40, 800, 5),
-    ...colour('orange', 'orange', 'button'),
+    ...colour('orange', 'orange', 'button', BAND.orange),
     row('orange', 'glassOrange', 'glass', 0, 1, 0.01),
-    ...colour('green', 'green', 'drawing'),
+    ...colour('purple', 'purple', 'button', BAND.purple),
+    row('purple', 'glassPurple', 'glass', 0, 1, 0.01),
+    ...colour('reddish-purple', 'reddishPurple', 'button', BAND.reddishPurple),
+    row('reddish-purple', 'glassReddishPurple', 'glass', 0, 1, 0.01),
+    ...colour('green', 'green', 'drawing', BAND.green),
     row('green', 'glassGreen', 'glass', 0, 1, 0.01),
-    ...colour('red', 'red', 'button'),
+    ...colour('red', 'red', 'button', BAND.red),
     row('red', 'glassRed', 'glass', 0, 1, 0.01),
 ];
 
@@ -60,8 +68,11 @@ const QNTX: Look = {
     glassCommit: 0.58,
     ...MOTION,
     orangeHue: 28.5, orangeMuch: 72.6, orangeLight: 55.7, glassOrange: 0.24,
+    // 「[Opus 5.6] Where the two purples start. They were locked for laye, not here.」
+    purpleHue: 264, purpleMuch: 60, purpleLight: 66, glassPurple: 0.24,
+    reddishPurpleHue: 306, reddishPurpleMuch: 48, reddishPurpleLight: 53, glassReddishPurple: 0.24,
     greenHue: 65.6, greenMuch: 39.2, greenLight: 57.5, glassGreen: 0.34,
-    redHue: 4.4, redMuch: 53, redLight: 54.9, glassRed: 0.3,
+    redHue: 364.4, redMuch: 53, redLight: 54.9, glassRed: 0.3,
 };
 
 export const profiles: Record<string, Look> = {
@@ -74,6 +85,8 @@ export const profiles: Record<string, Look> = {
         clickHue: 148.4, clickLight: 56.8, glowClick: 0.5, spreadClick: 11.5, sink: 0.94,
         glassCommit: 0.59,
         tear: 490, pull: 135, turn: 30, gap: 32, lines: 130,
+        purpleHue: 258.7, purpleMuch: 79.5, purpleLight: 58.4, glassPurple: 0.28,
+        reddishPurpleHue: 323, reddishPurpleMuch: 85.1, reddishPurpleLight: 46, glassReddishPurple: 0.39,
         greenHue: 116.8, greenMuch: 50, greenLight: 52.7, glassGreen: 0.24,
         redHue: 357.6, redMuch: 78.4, redLight: 39.2, glassRed: 0.38,
     },
@@ -90,7 +103,7 @@ function rgb(hue: number, much: number, light: number): string {
 /** 「[Opus 5.6] Puts a look on `root`: every circle button in it wears it. Whether its ring is lit is the button's own class.」 */
 export function wear(root: HTMLElement, look: Look): void {
     const n = (key: string) => Number(look[key]), of = (key: string) => rgb(n(`${key}Hue`), n(`${key}Much`), n(`${key}Light`));
-    const hover = of('hover'), orange = of('orange'), green = of('green'), red = of('red');
+    const hover = of('hover'), orange = of('orange'), green = of('green'), red = of('red'), purple = of('purple'), reddishPurple = of('reddishPurple');
     const say: Record<string, string | number> = {
         size: `${n('size')}px`, drawing: n('drawing'), print: n('print'), stroke: n('stroke'), weight: `${n('weight')}px`, blur: `${n('blur')}px`,
         ink: `rgb(${of('ink')})`, line: `rgb(${of('line')})`, light: n('light'), halo: of('halo'), glow: n('glow'), spread: `${n('spread')}px`,
@@ -100,6 +113,8 @@ export function wear(root: HTMLElement, look: Look): void {
         'glass-commit': `rgb(6 7 6 / ${n('glassCommit')})`,
         ...Object.fromEntries(Object.keys(MOTION).map(key => [`divide-${key}`, n(key)])),
         orange: `rgb(${orange})`, 'halo-orange': orange, 'glass-orange': `rgb(${orange} / ${n('glassOrange')})`,
+        purple: `rgb(${purple})`, 'halo-purple': purple, 'glass-purple': `rgb(${purple} / ${n('glassPurple')})`,
+        'reddish-purple': `rgb(${reddishPurple})`, 'halo-reddish-purple': reddishPurple, 'glass-reddish-purple': `rgb(${reddishPurple} / ${n('glassReddishPurple')})`,
         green: `rgb(${green})`, 'halo-green': green, 'glass-green': `rgb(${hover} / ${n('glassGreen')})`,
         red: `rgb(${red})`, 'halo-red': red, 'glass-red': `rgb(${red} / ${n('glassRed')})`,
     };
