@@ -86,6 +86,14 @@ test('a colour with a name stays that colour at both ends of its hue', () => {
     }
 });
 
+// "I lock them in."
+test('laye has the two purples as they were locked', () => {
+    const root = document.createElement('div');
+    wear(root, profiles.laye!);
+    expect(['purple', 'glass-purple', 'reddish-purple', 'glass-reddish-purple'].map((name) => root.style.getPropertyValue(`--circle-button-${name}`))).toEqual(
+        ['rgb(117 65 233)', 'rgb(117 65 233 / 0.28)', 'rgb(217 17 141)', 'rgb(217 17 141 / 0.39)']);
+});
+
 test('the QNTX profile is the colours the button has by itself', () => {
     const root = document.createElement('div');
     wear(root, profiles.QNTX!);

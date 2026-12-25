@@ -68,7 +68,7 @@ const QNTX: Look = {
     glassCommit: 0.58,
     ...MOTION,
     orangeHue: 28.5, orangeMuch: 72.6, orangeLight: 55.7, glassOrange: 0.24,
-    // 「[Opus 5.6] Where the two purples start. Nobody has locked them.」
+    // 「[Opus 5.6] Where the two purples start. They were locked for laye, not here.」
     purpleHue: 264, purpleMuch: 60, purpleLight: 66, glassPurple: 0.24,
     reddishPurpleHue: 306, reddishPurpleMuch: 48, reddishPurpleLight: 53, glassReddishPurple: 0.24,
     greenHue: 65.6, greenMuch: 39.2, greenLight: 57.5, glassGreen: 0.34,
@@ -85,6 +85,8 @@ export const profiles: Record<string, Look> = {
         clickHue: 148.4, clickLight: 56.8, glowClick: 0.5, spreadClick: 11.5, sink: 0.94,
         glassCommit: 0.59,
         tear: 490, pull: 135, turn: 30, gap: 32, lines: 130,
+        purpleHue: 258.7, purpleMuch: 79.5, purpleLight: 58.4, glassPurple: 0.28,
+        reddishPurpleHue: 323, reddishPurpleMuch: 85.1, reddishPurpleLight: 46, glassReddishPurple: 0.39,
         greenHue: 116.8, greenMuch: 50, greenLight: 52.7, glassGreen: 0.24,
         redHue: 357.6, redMuch: 78.4, redLight: 39.2, glassRed: 0.38,
     },
