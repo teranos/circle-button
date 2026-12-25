@@ -62,6 +62,30 @@ test('each profile has every tweak, inside its range, and nothing else', () => {
     }
 });
 
+// "Orange should be an orange band."
+test('a colour with a name stays that colour at both ends of its hue', () => {
+    const root = document.createElement('div');
+    const at = (key: string, end: 'min' | 'max') => {
+        const t = tweaks.find((t) => t.key === `${key}Hue`)!;
+        if (!('min' in t)) throw new Error(`${key} has no hue`);
+        wear(root, { ...profiles.laye!, [t.key]: t[end], [`${key}Much`]: 100, [`${key}Light`]: 50 });
+        const name = key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+        return root.style.getPropertyValue(`--circle-button-${name}`).match(/\d+/g)!.map(Number) as [number, number, number];
+    };
+    for (const end of ['min', 'max'] as const) {
+        const [or, og, ob] = at('orange', end);
+        expect([or, ob]).toEqual([255, 0]); expect(og).toBeGreaterThan(70); expect(og).toBeLessThan(180);
+        const [pr, pg, pb] = at('purple', end);
+        expect([pg, pb]).toEqual([0, 255]); expect(pr).toBeGreaterThan(30); expect(pr).toBeLessThan(200);
+        const [mr, mg, mb] = at('reddishPurple', end);
+        expect(mg).toBe(0); expect(Math.min(mr, mb)).toBeGreaterThan(140);
+        const [gr, gg, gb] = at('green', end);
+        expect(gg).toBe(255); expect(Math.max(gr, gb)).toBeLessThan(255);
+        const [rr, rg, rb] = at('red', end);
+        expect(rr).toBe(255); expect(Math.max(rg, rb)).toBeLessThan(70);
+    }
+});
+
 test('the QNTX profile is the colours the button has by itself', () => {
     const root = document.createElement('div');
     wear(root, profiles.QNTX!);

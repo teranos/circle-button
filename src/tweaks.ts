@@ -7,9 +7,13 @@ import { MOTION } from './body';
 export type Look = Record<string, number | boolean>;
 
 const row = (group: string, key: string, label: string, min: number, max: number, step: number) => ({ group, key, label, min, max, step });
-const colour = (group: string, key: string, of: string) => [
-    row(group, `${key}Hue`, `${of} hue`, 0, 360, 0.1), row(group, `${key}Much`, `${of} colour`, 0, 100, 0.1), row(group, `${key}Light`, `${of} light`, 0, 100, 0.1),
+const colour = (group: string, key: string, of: string, [from, to]: readonly [number, number] = [0, 360]) => [
+    row(group, `${key}Hue`, `${of} hue`, from, to, 0.1), row(group, `${key}Much`, `${of} colour`, 0, 100, 0.1), row(group, `${key}Light`, `${of} light`, 0, 100, 0.1),
 ];
+
+// "I should not be able to move it to purple. Orange should be an orange band."
+// 「[Opus 5.6] Where each colour with a name begins and ends. Red lies across the end of the circle, so it runs on past 360.」
+const BAND = { orange: [18, 42], purple: [250, 285], reddishPurple: [290, 325], green: [62, 165], red: [345, 375] } as const;
 
 export const tweaks = [
     { group: 'the button', key: 'lit', label: 'ring', on: 'lit', off: 'plain' },
@@ -43,15 +47,15 @@ export const tweaks = [
     row('dividing', 'turn', 'turns into place', 20, 600, 5),
     row('dividing', 'gap', 'gap between the two', 0, 60, 1),
     row('dividing', 'lines', 'drawing becomes the two', 40, 800, 5),
-    ...colour('orange', 'orange', 'button'),
+    ...colour('orange', 'orange', 'button', BAND.orange),
     row('orange', 'glassOrange', 'glass', 0, 1, 0.01),
-    ...colour('purple', 'purple', 'button'),
+    ...colour('purple', 'purple', 'button', BAND.purple),
     row('purple', 'glassPurple', 'glass', 0, 1, 0.01),
-    ...colour('reddish-purple', 'reddishPurple', 'button'),
+    ...colour('reddish-purple', 'reddishPurple', 'button', BAND.reddishPurple),
     row('reddish-purple', 'glassReddishPurple', 'glass', 0, 1, 0.01),
-    ...colour('green', 'green', 'drawing'),
+    ...colour('green', 'green', 'drawing', BAND.green),
     row('green', 'glassGreen', 'glass', 0, 1, 0.01),
-    ...colour('red', 'red', 'button'),
+    ...colour('red', 'red', 'button', BAND.red),
     row('red', 'glassRed', 'glass', 0, 1, 0.01),
 ];
 
@@ -68,7 +72,7 @@ const QNTX: Look = {
     purpleHue: 264, purpleMuch: 60, purpleLight: 66, glassPurple: 0.24,
     reddishPurpleHue: 306, reddishPurpleMuch: 48, reddishPurpleLight: 53, glassReddishPurple: 0.24,
     greenHue: 65.6, greenMuch: 39.2, greenLight: 57.5, glassGreen: 0.34,
-    redHue: 4.4, redMuch: 53, redLight: 54.9, glassRed: 0.3,
+    redHue: 364.4, redMuch: 53, redLight: 54.9, glassRed: 0.3,
 };
 
 export const profiles: Record<string, Look> = {
