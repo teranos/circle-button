@@ -42,6 +42,9 @@
 "the orange happens when you click on it"
 "and green when it knows its connected"
 
-「[Opus 5.6] `verdict` takes `orange`, `green`, `red`, or null for none of them, on any circle button and at any moment, also while it divides.」
+"more purplish"
+"more reddish purple"
+
+「[Opus 5.6] `verdict` takes `orange`, `green`, `red`, `purple`, `reddish-purple`, or null for none of them, on any circle button and at any moment, also while it divides.」
 
 「[Opus 5.6] Once it divides the place has `--circle-button-half`, how large each of the two is, and `--circle-button-half-away`, how far from the middle it rests.」
