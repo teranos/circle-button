@@ -40,6 +40,25 @@ test('white until it is answered, and one answer at a time', () => {
     expect(button.className).toBe('circle-button');
 });
 
+test('what it is called is what it shows, whichever answer came before', () => {
+    const button = circleButton(fingerprint(), 'Connector', () => {}), called = () => button.getAttribute('aria-label');
+    verdict(button, 'orange', 'waiting for you');
+    expect(called()).toBe('Connector, waiting for you');
+    verdict(button, 'green', 'connected');
+    expect(called()).toBe('Connector, connected');
+    verdict(button, 'green', 'connected');
+    expect(called()).toBe('Connector, connected');
+    verdict(button, 'reddish-purple');
+    expect(called()).toBe('Connector, reddish purple');
+    verdict(button, 'red', ' ');
+    expect(called()).toBe('Connector, red');
+    verdict(button, null);
+    expect(called()).toBe('Connector');
+    button.setAttribute('aria-label', 'Calendar');
+    verdict(button, 'green', 'connected');
+    expect(called()).toBe('Calendar, connected');
+});
+
 test('from one drawing to the other it is still one button', () => {
     const from = earth(), to = fingerprint(), button = circleButton(from, 'connect', () => {});
     between(button, from, to, 0.25);

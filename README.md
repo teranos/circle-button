@@ -34,7 +34,7 @@
     import { splitting } from 'circle-button/split';
 
     page.append(splitting(earth(), 'connect', [
-        { drawing: connector(), label: 'Connector', onPress: button => { connect(); verdict(button, 'orange'); } },
+        { drawing: connector(), label: 'Connector', onPress: button => { connect(); verdict(button, 'orange', 'waiting for you'); } },
         { drawing: face(), label: 'Passkey', onPress: signIn },
     ], { rest: 'above' })); // or 'beside'
 
@@ -46,5 +46,9 @@
 "more reddish purple"
 
 「[Opus 5.6] `verdict` takes `orange`, `green`, `red`, `purple`, `reddish-purple`, or null for none of them, on any circle button and at any moment, also while it divides.」
+
+    verdict(button, 'green', 'connected'); // is green, and is called "Connector, connected"
+
+One call sets the colour and what a screen reader calls the button. The page says what the colour means, because the button does not know. Without words it is called by its colour. It stays until the page gives another, so whether it is still true is the page's to keep.
 
 「[Opus 5.6] Once it divides the place has `--circle-button-half`, how large each of the two is, and `--circle-button-half-away`, how far from the middle it rests.」
