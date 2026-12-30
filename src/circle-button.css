@@ -75,18 +75,18 @@
 }
 
 /* "the reached for is wanted in laye" */
-.circle-button-lit:not(.circle-button-unhovered):hover,
+.circle-button-lit:where(:not(.circle-button-unhovered)):hover,
 .circle-button-lit:focus-visible {
     --circle-button-halo: var(--circle-button-halo-hover, 29 122 76);
 }
 
-.circle-button-lit:not(.circle-button-unhovered):hover::before,
+.circle-button-lit:where(:not(.circle-button-unhovered)):hover::before,
 .circle-button-lit:focus-visible::before {
     color: var(--circle-button-hover, #1d7a4c);
 }
 
-.circle-button-lit:not(.circle-button-unhovered):hover::before,
-.circle-button-lit:not(.circle-button-unhovered):hover > svg,
+.circle-button-lit:where(:not(.circle-button-unhovered)):hover::before,
+.circle-button-lit:where(:not(.circle-button-unhovered)):hover > svg,
 .circle-button-lit:focus-visible::before,
 .circle-button-lit:focus-visible > svg {
     opacity: 1;
@@ -99,20 +99,20 @@
 }
 
 /* "you would think the color of the button should change a bit depending on what state we are in." */
-[data-mood="click"] .circle-button-lit:not(.circle-button-unhovered),
-.circle-button-lit:not(.circle-button-unhovered):active {
+[data-mood="click"] .circle-button-lit:where(:not(.circle-button-unhovered)),
+.circle-button-lit:where(:not(.circle-button-unhovered)):active {
     color: var(--circle-button-click, #aab4ff);
 }
 
-[data-mood="click"] .circle-button-lit:not(.circle-button-unhovered)::before,
-[data-mood="click"] .circle-button-lit:not(.circle-button-unhovered) > svg,
-.circle-button-lit:not(.circle-button-unhovered):active::before,
-.circle-button-lit:not(.circle-button-unhovered):active > svg {
+[data-mood="click"] .circle-button-lit:where(:not(.circle-button-unhovered))::before,
+[data-mood="click"] .circle-button-lit:where(:not(.circle-button-unhovered)) > svg,
+.circle-button-lit:where(:not(.circle-button-unhovered)):active::before,
+.circle-button-lit:where(:not(.circle-button-unhovered)):active > svg {
     opacity: 1;
     filter: drop-shadow(0 0 var(--circle-button-spread-click, 16px) rgb(var(--circle-button-halo, 150 160 255) / var(--circle-button-glow-click, 1)));
 }
 
-.circle-button-lit:not(.circle-button-unhovered):active {
+.circle-button-lit:where(:not(.circle-button-unhovered)):active {
     transform: scale(var(--circle-button-sink, 0.97));
 }
 
@@ -134,12 +134,13 @@
     background: var(--circle-button-glass-commit, rgba(6, 7, 6, .58));
 }
 
-.circle-button:not(.circle-button-unhovered):hover {
+.circle-button:where(:not(.circle-button-unhovered)):hover {
     border-color: var(--circle-button-hover, #1d7a4c);
 }
 
 /* It arrives at a colour when it is answered, and only then.
-   These come after the moods above: an answer outranks a state. */
+   These come after the moods above: an answer outranks a state.
+   Above it is `:where`, which counts for nothing, so being hovered does not outrank an answer either. */
 .circle-button.circle-button-green {
     --circle-button-halo: var(--circle-button-halo-green, 181 189 104);
     color: var(--circle-button-green, #b5bd68);
@@ -303,6 +304,6 @@
     stroke: currentColor;
 }
 
-.circle-button-half:not(.circle-button-unhovered):active {
+.circle-button-half:where(:not(.circle-button-unhovered)):active {
     background: var(--circle-button-glass-commit, rgba(6, 7, 6, .58));
 }

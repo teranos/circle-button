@@ -94,8 +94,18 @@ export function circleButton(drawing: SVGSVGElement, label: string, onPress: () 
     return button;
 }
 
+const COLOURS = ['orange', 'green', 'red', 'purple', 'reddish-purple'] as const;
+export type Colour = (typeof COLOURS)[number];
+
 /** It is white until it is answered, and then it is the answer.
- *  "the button should communicate back that it is pending that user action to complete (orange)" */
-export function verdict(button: Element, said: 'orange' | 'green' | 'red' | 'purple' | 'reddish-purple' | null): void {
-    for (const state of ['orange', 'green', 'red', 'purple', 'reddish-purple']) button.classList.toggle(`circle-button-${state}`, said === state);
+ *  "the button should communicate back that it is pending that user action to complete (orange)"
+ *
+ *  「[Opus 5.6] Its colour and what a screen reader calls it are both this one answer, so they cannot differ. The button」
+ *  「[Opus 5.6] does not know what an answer means: whoever gives it says so in `says`. Without that it says its colour.」 */
+export function verdict(button: Element, said: Colour | null, says?: string): void {
+    for (const colour of COLOURS) button.classList.toggle(`circle-button-${colour}`, said === colour);
+    const called = button.getAttribute('data-called') ?? button.getAttribute('aria-label') ?? '';
+    if (said) button.setAttribute('data-called', called);
+    else button.removeAttribute('data-called');
+    button.setAttribute('aria-label', said ? [called, says?.trim() || said.replace('-', ' ')].filter(Boolean).join(', ') : called);
 }
