@@ -49,6 +49,6 @@
 
     verdict(button, 'green', 'connected'); // is green, and is called "Connector, connected"
 
-One call sets the colour and what a screen reader calls the button. The page says what the colour means, because the button does not know. Without words it is called by its colour. It stays until the page gives another, so whether it is still true is the page's to keep.
+「[Opus 5.6] One call sets the colour and what a screen reader calls the button. The page says what the colour means, because the button does not know. Without words it is called by its colour. It stays until the page gives another, so whether it is still true is the page's to keep.」
 
 「[Opus 5.6] Once it divides the place has `--circle-button-half`, how large each of the two is, and `--circle-button-half-away`, how far from the middle it rests.」
